@@ -320,7 +320,9 @@ export async function handleQueueCallback(
       const reason =
         extra === "color"
           ? texts.rejectReasonButton.color
-          : texts.rejectReasonButton.file;
+          : extra === "stale"
+            ? texts.rejectReasonButton.stale
+            : texts.rejectReasonButton.file;
       await transitionOrder({
         orderId,
         to: "CANCELLED",
@@ -334,9 +336,13 @@ export async function handleQueueCallback(
       await notifyClient(
         ctx,
         view.client.telegramId,
-        texts.rejectedClient({ code: view.code, reason }),
+        extra === "stale"
+          ? texts.rejectedClientStale(view.code)
+          : texts.rejectedClient({ code: view.code, reason }),
       );
-      await ctx.reply(texts.rejectedStaff(view.code), { parse_mode: "HTML" });
+      await ctx.reply(texts.rejectedStaff(view.code, reason), {
+        parse_mode: "HTML",
+      });
       await renderOrder(ctx, orderId);
       return;
     }

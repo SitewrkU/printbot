@@ -568,11 +568,17 @@ export const texts = {
   rejectReasonButton: {
     color: "Багато кольору",
     file: "Файл нечитабельний",
+    stale: "Замовлення прострочене / застаріле",
   } as const,
-  rejectedStaff: (code: string) => `❌ Замовлення <b>${escapeHtml(code)}</b> відхилено.`,
+  rejectedStaff: (code: string, reason?: string) =>
+    `❌ Замовлення <b>${escapeHtml(code)}</b> відхилено.` +
+    (reason ? `\nПричина: ${escapeHtml(reason)}.` : ""),
   rejectedClient: (data: { code: string; reason: string }) =>
     `Замовлення <b>${escapeHtml(data.code)}</b> відхилено.\n` +
     `Причина: ${escapeHtml(data.reason)}.`,
+  rejectedClientStale: (code: string) =>
+    `⌛ Замовлення <b>${escapeHtml(code)}</b> скасовано, бо воно застаріло.\n\n` +
+    `Якщо друк ще потрібен — створіть нове замовлення.`,
 
   paymentRequestedClient: `✅ Позначили, що ви оплатили. Працівник перевірить і підтвердить.`,
   paymentRequestedStaff: (data: { code: string; amount: string }) =>

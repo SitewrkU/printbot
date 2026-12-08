@@ -309,6 +309,8 @@ export function rejectReasonsKeyboard(orderId: string): InlineKeyboard {
     .row()
     .text("📄 Файл нечитабельний", `q:rejectr:${orderId}:file`)
     .row()
+    .text("⌛ Прострочене / застаріле", `q:rejectr:${orderId}:stale`)
+    .row()
     .text("◀️ Назад", `q:view:${orderId}`);
 }
 
